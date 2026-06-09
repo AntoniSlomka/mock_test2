@@ -64,14 +64,11 @@ namespace mock_test2.Repository
 
                 var status = await _context.Statuses.FirstOrDefaultAsync(s => s.Name == request.StatusName);
 
-                if (status is null) throw new KeyNotFoundException($"Status: '${request.StatusName}' not found");
+                if (status is null) throw new KeyNotFoundException($"Status: '{request.StatusName}' not found");
 
                 order.Status = status;
                 order.FulfilledAt = DateTime.UtcNow;
-                foreach (var op in order.ProductOrders)
-                {
-                    _context.ProductOrders.Remove(op);
-                }
+                order.ProductOrders.Clear();    
 
                 await _context.SaveChangesAsync();
                 await transaction.CommitAsync();

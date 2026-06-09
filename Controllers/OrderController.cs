@@ -1,6 +1,7 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using mock_test2.DTOs;
 using mock_test2.Service;
+using System.Reflection.Metadata.Ecma335;
 
 namespace mock_test2.Controllers
 {
@@ -17,7 +18,7 @@ namespace mock_test2.Controllers
         }
 
         [HttpGet]
-        [Route("orders/{id}")]
+        [Route("orders/{id:int}")]
         public async Task<ActionResult<GetOrderDTO>> getOrderById(int id)
         {
             try
@@ -31,14 +32,15 @@ namespace mock_test2.Controllers
         }
 
         [HttpPut]
-        [Route("order/{id}/fulfill")]
+        [Route("order/{id:int}/fulfill")]
+        //[FromQuerry]
         public async Task<ActionResult> fulfillOrderById(int id, [FromBody] PutStatusDTO request)
         {
-            if (!ModelState.IsValid)
+            /*if (!ModelState.IsValid)
             {
                 // Bad Request for invalid DTO
                 return BadRequest(ModelState);
-            }
+            }*/
 
             try
             {
@@ -57,5 +59,8 @@ namespace mock_test2.Controllers
 
             return NoContent();
         }
+
+        // return CreatedAt(nameof(GetOrderById), new { id = result.id }, result);
+
     }
 }

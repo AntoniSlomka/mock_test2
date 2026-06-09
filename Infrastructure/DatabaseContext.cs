@@ -38,22 +38,19 @@ namespace mock_test2.Infrastructure
             modelBuilder.Entity<ProductOrder>()
                 .HasOne(p => p.Order)
                 .WithMany(o => o.ProductOrders)
-                .HasForeignKey(p => p.OrderId)
-                .OnDelete(DeleteBehavior.Cascade);
+                .HasForeignKey(p => p.OrderId);
 
             // Order
             // Client ---<= Order =>--- Status
             modelBuilder.Entity<Order>()
                 .HasOne(o => o.Client)
                 .WithMany(c => c.Orders)
-                .HasForeignKey(o => o.ClientId)
-                .OnDelete(DeleteBehavior.Restrict);
+                .HasForeignKey(o => o.ClientId);
             
             modelBuilder.Entity<Order>()
                 .HasOne(o => o.Status)
                 .WithMany(s => s.Orders)
-                .HasForeignKey(o => o.StatusId)
-                .OnDelete(DeleteBehavior.Restrict);
+                .HasForeignKey(o => o.StatusId);
 
             //Seeding
             modelBuilder.Entity<Product>().HasData(
